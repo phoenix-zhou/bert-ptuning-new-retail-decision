@@ -16,6 +16,7 @@ pip install torch transformers datasets evaluate matplotlib rich scikit-learn re
 ```
 ### 📂 Project Architecture and Directory Structure
 This project adopts a layered architecture, covering the entire process from data processing to model deployment.
+```
 /
 ├── bert-base-chinese/      # Path for the BERT pre-trained model
 ├── checkpoints/            # Path for saving models (model_400, model_best)
@@ -33,6 +34,7 @@ This project adopts a layered architecture, covering the entire process from dat
 ├── ptune_config.py         # Project configuration file (hyperparameters, path configurations)
 ├── train.py                # Model training entry point (includes training and validation logic)
 └── inference.py            # Model inference entry point
+```
 ### 💻 Core Code Module Introduction
 #### 1.Data Preprocessing (data_handle)
 data_preprocess.py:
@@ -109,6 +111,7 @@ pip install torch transformers datasets evaluate matplotlib rich scikit-learn re
 ```
 ### 项目架构与目录说明 (Project Architecture)
 本项目采用分层架构设计，从数据处理到模型上线全流程覆盖
+```
 /
 ├── bert-base-chinese/      # BERT预训练模型存放路径
 ├── checkpoints/            # 模型保存路径 (model_400, model_best)
@@ -126,7 +129,7 @@ pip install torch transformers datasets evaluate matplotlib rich scikit-learn re
 ├── ptune_config.py         # 项目配置文件 (超参数、路径配置)
 ├── train.py                # 模型训练入口 (包含训练与验证逻辑)
 └── inference.py            # 模型预测入口
-
+```
 ### 核心代码模块介绍 (Core Modules)
 #### 1. 数据预处理 (data_handle)
 data_preprocess.py:
