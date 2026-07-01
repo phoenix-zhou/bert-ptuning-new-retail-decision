@@ -1,22 +1,22 @@
-🛒 New Retail Industry Decision Evaluation System Based on BERT + P-Tuning
-📝 Project Background
+# 🛒 New Retail Industry Decision Evaluation System Based on BERT + P-Tuning
+## 📝 Project Background
 Text is a crucial medium for information dissemination. Correctly classifying text data to better organize and utilize this information is of significant research importance. Text classification, a classic task in the field of Natural Language Processing (NLP), is widely applied in scenarios such as public opinion monitoring and sentiment analysis.
-Pain Points and Challenges
+### Pain Points and Challenges
 Many methods exist for text classification, such as the classic Text-CNN, Text-RNN, and fine-tuning based on pre-trained models like BERT. However, these methods are mostly based on supervised learning requiring large amounts of labeled data. In many real-world scenarios, due to domain specificity and high annotation costs, there is a lack of labeled training data. This prevents models from learning parameters effectively, making them prone to overfitting. Therefore, how to train a high-performing classification model with a small amount of data is a current research hotspot.
-Solution and Application Value
+### Solution and Application Value
 This project uses "e-commerce platform user reviews" as a background and implements accurate classification of review text based on the BERT + P-Tuning (soft template) method.
 Enhance User Experience: By gaining a deep understanding of user reviews for different products or services, platforms can quickly respond to user needs and improve their offerings.
 Personalized Recommendations: Automatic classification lays the foundation for personalized recommendations, helping users more easily find products that match their preferences.
 Reduce Operational Costs: It replaces laborious manual processing work.
 Market Feedback Analysis: Through review analysis, e-commerce platforms can quickly obtain market feedback and provide targeted data to merchants, aiding in the formulation of precise operational strategies.
-⚙️ Environment Setup
+## ⚙️ Environment Setup
 This project is implemented based on PyTorch + Transformers. Before running, please ensure Python is installed in your environment and install the following dependencies:
 ```
 pip install torch transformers datasets evaluate matplotlib rich scikit-learn requests
 ```
-📂 Project Architecture and Directory Structure
+### 📂 Project Architecture and Directory Structure
 This project adopts a layered architecture, covering the entire process from data processing to model deployment.
-/P-Tuning
+/
 ├── bert-base-chinese/      # Path for the BERT pre-trained model
 ├── checkpoints/            # Path for saving models (model_400, model_best)
 ├── data/                   # Data storage path
@@ -33,8 +33,8 @@ This project adopts a layered architecture, covering the entire process from dat
 ├── ptune_config.py         # Project configuration file (hyperparameters, path configurations)
 ├── train.py                # Model training entry point (includes training and validation logic)
 └── inference.py            # Model inference entry point
-💻 Core Code Module Introduction
-Data Preprocessing (data_handle)
+### 💻 Core Code Module Introduction
+#### 1.Data Preprocessing (data_handle)
 data_preprocess.py:
     Purpose: To convert sample data into a format acceptable by the model.
     Core Function: Imports necessary toolkits and defines the convert_example() method. It converts raw text (e.g., computer\tThis laptop looks great) into a numerical format (Input IDs) that the model can understand and concatenates the Prompt template with the raw input text to construct the model's input data.
@@ -44,10 +44,10 @@ data_loader.py:
     Load Data: Reads the training and validation sets.
     Process Data: Converts text into model input IDs and label IDs.
     Encapsulate Data: Packages the processed data into a DataLoader for efficient batch reading during training.
-Configuration Management (ptune_config.py)
+#### 2. Configuration Management (ptune_config.py)
     Purpose: To centrally manage common project variables.
     Core Function: Defines the ProjectConfig class, which includes hyperparameters like training file paths, number of training epochs, learning rate, and batch size for easy unified adjustment.
-Utility Components (utils)
+#### 3. Utility Components (utils)
     verbalizer.py: Defines the Verbalizer class to establish the mapping relationship between a Label and its corresponding sub-label/Token.
     common_utils.py:
         mlm_loss(): Defines the Masked Language Model loss function.
@@ -55,28 +55,30 @@ Utility Components (utils)
     metric_utils.py:
 Defines the ClassEvaluator class to implement streaming evaluation (without loading all data at once).
 Supports calculation of global Accuracy, Weighted F1, as well as Precision, Recall, and F1 for each specific class.
-Training and Inference (train.py & inference.py)
+#### 4. Training and Inference (train.py & inference.py)
 train.py: Contains the model2train() and evaluate_model() functions, responsible for the model's iterative training and performance evaluation on the validation set.
 inference.py: Defines the inference() function, used to load the best-trained model to make predictions on new data.
-🚀 Quick Start
-Clone the project:
+### 🚀 Quick Start
+#### Clone the project:
+```
 git clone https://github.com/phoenix-zhou/bert-ptuning-new-retail-decision.git
 cd bert-ptuning-new-retail-decision
-Prepare the data:
+```
+### Prepare the data:
 Ensure that train.txt, dev.txt, and verbalizer.txt are present in the data/ directory.
-Start training:
+#### Start training:
 ```
 python train.py
 ```
-Model inference:
+#### Model inference:
 ```
 python inference.py
 ```
-🔗 Additional Resources
+#### 🔗 Additional Resources
 Pre-trained Model Download: The bert-base-chinese model can be downloaded from the following Baidu Netdisk link:
 Link: https://pan.baidu.com/s/1UnHXBJUpib1m7-LIE4oNjA?pwd=cywd
 Password: cywd
-Detailed Blog Post: For a detailed explanation of the project steps, please refer to the blog post: https://blog.csdn.net/zhoupenghui168/article/details/162432244
+##### Detailed Blog Post: For a detailed explanation of the project steps, please refer to the blog post: https://blog.csdn.net/zhoupenghui168/article/details/162432244
 
 ------------------------------------------------------------------------------------------------------------
 
